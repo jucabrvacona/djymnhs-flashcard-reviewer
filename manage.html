@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="blue">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage - Teacher Only</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><b>👩‍🏫 Teacher - Manage Flashcards</b><span id="userLabel"></span></div>
+  <div class="top-actions">
+    <button onclick="window.location.href='menu.html'">← Menu</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="layout">
+  <main>
+    <div class="card">
+      <h3>Manage Flashcards (Teacher Only)</h3>
+      <p><small>Students cannot access this page. Only teachers can Add / Edit / Delete.</small></p>
+      <button class="btn btn-primary" onclick="openEditor()">+ Add Flashcard</button>
+      <div id="manageList" style="margin-top:15px;"></div>
+    </div>
+  </main>
+</div>
+
+<div id="editorModal" class="modal hidden">
+  <div class="modal-box">
+    <h3 id="editorTitle">Add Flashcard</h3>
+    <input type="hidden" id="editId">
+    <label>Topic</label>
+    <select id="fTopic">
+      <option value="Functions">Functions</option>
+      <option value="Rational">Rational Functions</option>
+      <option value="Inverse">Inverse Functions</option>
+      <option value="Exponential">Exponential Functions</option>
+      <option value="Logarithmic">Logarithmic Functions</option>
+      <option value="SimpleInterest">Simple Interest</option>
+      <option value="CompoundInterest">Compound Interest</option>
+      <option value="Annuities">Annuities</option>
+      <option value="Loans">Loans / Amortization</option>
+    </select>
+    <label>Type</label>
+    <select id="fType">
+      <option value="definition">Definition (Multiple Choice)</option>
+      <option value="solving">Solving (Textbox)</option>
+    </select>
+    <label>Question</label><input id="fQuestion">
+    <label>Correct Answer</label><input id="fAnswer">
+    <label>Wrong Options (for MCQ, comma separated)</label><input id="fOptions">
+    <label>Solution / Example</label><textarea id="fExample"></textarea>
+    <button class="btn btn-primary" onclick="saveCard()">Save</button>
+    <button class="btn btn-secondary" onclick="closeEditor()">Cancel</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  checkLogin();
+  if(currentUser?.role !== 'teacher'){ alert("Only teachers can access this page."); window.location.href='menu.html'; }
+  renderTopics(); renderManage();
+</script>
+</body>
+</html>

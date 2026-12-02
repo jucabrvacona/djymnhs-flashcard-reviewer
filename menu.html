@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="blue">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu - Ynares Gen Math</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><b>📚 Ynares Gen Math Reviewer</b><span id="userLabel"></span></div>
+  <div class="top-actions">
+    <select id="accentPicker" onchange="setAccent(this.value)">
+      <option value="blue">Blue</option><option value="green">Green</option>
+      <option value="purple">Purple</option><option value="orange">Orange</option><option value="pink">Pink</option>
+    </select>
+    <button onclick="toggleTheme()" id="themeBtn">Dark</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Subjects</h3>
+    <button class="subject-btn active">General Mathematics</button>
+    <button class="subject-btn disabled">Business Math (Soon)</button>
+    <button class="subject-btn disabled">Statistics (Soon)</button>
+    <div id="teacherPanel" class="hidden">
+      <hr><h3>Teacher Tools</h3>
+      <button class="btn btn-primary full" onclick="window.location.href='manage.html'">Manage Cards</button>
+      <p><small>Only teachers can edit/delete.</small></p>
+    </div>
+    <div class="progress-box">
+      <b>Last Quiz Mastery</b>
+      <div class="progress"><div id="masteryBar"></div></div>
+      <span id="masteryText">No quiz yet</span>
+    </div>
+  </aside>
+
+  <main>
+    <div class="card">
+      <h2>General Mathematics</h2>
+      <p>Select a topic based on DepEd Curriculum Competencies. Each topic has 4 cards.</p>
+      <div id="topicGrid" class="topic-grid"></div>
+      <div class="major-card">
+        <h3>MAJOR FLASHCARD - All Terms (36 Cards)</h3>
+        <p>All lessons combined: Functions to Business Math. For major exam review.</p>
+        <button class="btn btn-white" onclick="startQuiz('ALL')">Start Major Review →</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Editor Modal is reused on menu + manage -->
+<div id="editorModal" class="modal hidden">
+  <div class="modal-box">
+    <h3 id="editorTitle">Add Flashcard</h3>
+    <input type="hidden" id="editId">
+    <label>Topic</label><select id="fTopic"></select>
+    <label>Type</label><select id="fType"><option value="definition">Definition (Multiple Choice)</option><option value="solving">Solving (Textbox)</option></select>
+    <label>Question</label><input id="fQuestion">
+    <label>Correct Answer</label><input id="fAnswer">
+    <label>Wrong Options (for MCQ, comma separated)</label><input id="fOptions">
+    <label>Solution / Example</label><textarea id="fExample"></textarea>
+    <button class="btn btn-primary" onclick="saveCard()">Save</button>
+    <button class="btn btn-secondary" onclick="closeEditor()">Cancel</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // This page shows the menu on load
+  checkLogin(); renderTopics();
+</script>
+</body>
+</html>

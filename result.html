@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="blue">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Result - Ynares Gen Math</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><b>📚 Result</b><span id="userLabel"></span></div>
+  <div class="top-actions">
+    <button onclick="window.location.href='menu.html'">← Menu</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="layout">
+  <main style="max-width:700px; margin:auto; width:100%;">
+    <div class="card center">
+      <h1>🎉 Quiz Finished!</h1>
+      <h2 id="finalScore"></h2>
+      <p id="finalMsg"></p>
+      <div id="reviewList"></div>
+      <button class="btn btn-primary" onclick="window.location.href='menu.html'">Back to Menu</button>
+      <button class="btn btn-secondary" onclick="retryQuiz()">Retry Same Topic</button>
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script>
+  checkLogin();
+  showResultFromStorage(); // reads score from localStorage
+</script>
+</body>
+</html>

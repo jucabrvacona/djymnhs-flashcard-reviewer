@@ -1,0 +1,44 @@
+:root{ --bg:#f0f2f5; --card:#fff; --text:#111; --muted:#666; --accent:#1e3a5f; --border:#ddd; }
+[data-theme="dark"]{ --bg:#121212; --card:#1e1e1e; --text:#f5f5f5; --muted:#aaa; --border:#333; }
+[data-accent="green"]{ --accent:#2e7d32; } [data-accent="purple"]{ --accent:#7b1fa2; }
+[data-accent="orange"]{ --accent:#ef6c00; } [data-accent="pink"]{ --accent:#d81b60; }
+*{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text)}
+.hidden{display:none!important} .center-wrap{display:flex;justify-content:center;padding:40px 15px}
+.login-card{background:var(--card);padding:26px;border-radius:16px;width:100%;max-width:400px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.login-card .logo{font-size:48px} .login-card input,.login-card select,.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
+.btn{padding:11px 18px;border:none;border-radius:8px;cursor:pointer;font-weight:700} .btn-primary{background:var(--accent);color:#fff} .btn-secondary{background:#ddd;color:#111} .btn-white{background:#fff;color:#111} .full{width:100%} .error{color:#e53935}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--accent);color:#fff;position:sticky;top:0;z-index:10}
+.topbar button,.topbar select{padding:8px 10px;border-radius:8px;border:none;cursor:pointer}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.layout{display:flex;max-width:1100px;margin:auto;gap:20px;padding:20px}
+.sidebar{width:270px;background:var(--card);padding:18px;border-radius:14px;height:fit-content;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.subject-btn{display:block;width:100%;padding:12px;margin:6px 0;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer;text-align:left;font-weight:700}
+.subject-btn.active{background:var(--accent);color:#fff} .subject-btn.disabled{opacity:.5;cursor:not-allowed}
+main{flex:1} .card{background:var(--card);padding:22px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:15px 0}
+.topic-grid button{padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);cursor:pointer;text-align:left}
+.topic-grid button:hover{border-color:var(--accent)} .topic-grid small{color:var(--muted)}
+.major-card{background:var(--accent);color:#fff;padding:18px;border-radius:12px;margin-top:10px}
+.progress{background:#ddd;height:10px;border-radius:20px;overflow:hidden;margin:10px 0} .progress div{background:#4caf50;height:100%;width:0%;transition:.3s}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#qOptions{display:grid;gap:10px;margin-top:10px} #qOptions button{padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer;text-align:left}
+#qOptions button:hover{border-color:var(--accent);background:var(--bg)}
+#qInput{width:100%;padding:13px;border-radius:8px;border:1px solid var(--border);margin:10px 0;background:var(--card);color:var(--text)}
+.feedback{padding:14px;border-radius:10px;margin-top:12px;font-weight:700}
+.feedback.correct{background:#d4edda;color:#155724} .feedback.wrong{background:#f8d7da;color:#721c24}
+.hint{color:var(--muted);font-size:13px} .center{text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;justify-content:center;align-items:center;z-index:50}
+.modal-box{background:var(--card);padding:20px;border-radius:12px;width:90%;max-width:520px;max-height:90vh;overflow:auto}
+.review-item{border:1px solid var(--border);padding:10px;border-radius:8px;margin:6px 0;text-align:left}
+
+/* MOBILE - Different Structure: Stacked, sidebar at bottom, single column */
+@media(max-width:768px){
+  .layout{flex-direction:column;padding:10px}
+  .sidebar{width:100%;order:2} main{order:1}
+  .topbar{flex-direction:column;gap:10px;text-align:center;position:static}
+  .topic-grid{grid-template-columns:1fr}
+  .login-card{margin-top:5px}
+  .card{padding:16px}
+  #qText{font-size:20px}
+  .top-actions{justify-content:center}
+}

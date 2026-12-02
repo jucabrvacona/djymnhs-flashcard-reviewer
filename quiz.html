@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="blue">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz - Ynares Gen Math</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><b>📚 Quiz Mode</b><span id="userLabel"></span></div>
+  <div class="top-actions">
+    <button onclick="window.location.href='menu.html'">← Menu</button>
+    <button onclick="toggleTheme()" id="themeBtn">Dark</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="layout">
+  <main style="max-width:700px; margin:auto; width:100%;">
+    <div class="card">
+      <div class="quiz-head">
+        <button onclick="window.location.href='menu.html'">← Menu</button>
+        <span id="quizProgress">Q 1 / 4</span>
+        <span id="quizScore">Score: 0</span>
+      </div>
+      <div class="progress"><div id="quizBar"></div></div>
+      <small id="qTopic"></small>
+      <h2 id="qText">Loading...</h2>
+      <p id="qTypeLabel"></p>
+      <div id="qOptions"></div>
+      <div id="qInputBox" class="hidden">
+        <input id="qInput" placeholder="Type your answer... e.g. 7, 1102.5, (x-4)/2">
+        <button class="btn btn-primary" onclick="submitTextAnswer()">Submit</button>
+      </div>
+      <div id="feedback" class="feedback hidden"></div>
+      <p class="hint">Answer is shown for 1 second, then auto next.</p>
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+<!-- In quiz.html, replace the old script with this -->
+<script>
+  checkLogin();
+  const topic = localStorage.getItem('ynares_quiz_topic') || 'ALL';
+  initQuiz(topic); // <-- use initQuiz, not startQuiz
+</script>
+</body>
+</html>

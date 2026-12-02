@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="blue">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Ynares Gen Math</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="center-wrap">
+  <div class="login-card">
+    <div class="logo">🎓</div>
+    <h2>Don Jose M. Ynares Sr. Memorial NHS</h2>
+    <p>Grade 11 • General Mathematics • S.Y. 2026-2027</p>
+    <label>Role</label>
+    <select id="loginRole"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+    <input id="loginEmail" placeholder="Email - student@ynares.edu">
+    <input id="loginPass" type="password" placeholder="Password - student123">
+    <button class="btn btn-primary full" onclick="login()">Log In</button>
+    <small>Teacher: teacher@ynares.edu / teacher123<br>Student: student@ynares.edu / student123</small>
+    <p id="loginError" class="error"></p>
+  </div>
+</div>
+<script src="app.js"></script>
+<script>
+  // On this page, login() will redirect to menu.html
+  // Make sure in app.js: after successful login -> window.location.href = 'menu.html'
+</script>
+</body>
+</html>
